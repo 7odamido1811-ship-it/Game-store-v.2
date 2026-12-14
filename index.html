@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEUX Store | متجر شحن الألعاب الفوري</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
+    </div>
+
+    <header class="top-bar">
+        <div class="top-right-group">
+            <button class="hamburger-btn" id="openDrawerBtn" title="القائمة الجانبية" aria-label="فتح القائمة">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="brand" id="brandHomeBtn">
+                <div class="brand-logo-wrap">
+                    <div class="brand-logo-ring"></div>
+                    <svg class="brand-svg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 2L14.2 7.5L19.5 6L16.5 10.8L22 12L16.5 13.8L18.8 18.5L13.6 16.4L12 22L10.4 16.4L5.2 18.5L7.5 13.8L2 12L7.5 10.8L4.5 6L9.8 7.5L12 2Z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1>NEUX STORE</h1>
+                    <p>شحن فوري وآمن للألعاب</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="header-actions">
+            <button class="icon-btn" id="openOrdersBtn" title="سجل الطلبات">
+                <span>🧾</span>
+                <span class="badge" id="ordersCountBadge">0</span>
+            </button>
+            <button class="icon-btn" id="openSettingsBtn" title="الإعدادات والألوان">
+                <span>⚙️</span>
+                <span class="btn-label">الألوان</span>
+            </button>
+            <button class="avatar-circle-btn" id="topAvatarBtn" title="الحساب الشخصي">
+                <span id="topAvatarInitial">N</span>
+                <img id="topAvatarImg" src="" alt="صورة الحساب" class="hidden">
+            </button>
+        </div>
+    </header>
+
+    <!-- الشريط الجانبي (3 شرط) -->
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <aside class="sidebar-drawer" id="sidebarDrawer" aria-label="القائمة الجانبية">
+        <div class="drawer-header">
+            <div class="drawer-brand">
+                <svg class="brand-svg-icon" viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
+                    <path d="M12 2L14.2 7.5L19.5 6L16.5 10.8L22 12L16.5 13.8L18.8 18.5L13.6 16.4L12 22L10.4 16.4L5.2 18.5L7.5 13.8L2 12L7.5 10.8L4.5 6L9.8 7.5L12 2Z"/>
+                </svg>
+                <span>NEUX MENU</span>
+            </div>
+            <button class="close-modal-btn" id="closeDrawerBtn">✕</button>
+        </div>
+
+        <div class="drawer-profile-card">
+            <div class="drawer-avatar">
+                <span id="drawerAvatarInitial">N</span>
+                <img id="drawerAvatarImg" src="" alt="الصورة الشخصية" class="hidden">
+            </div>
+            <div class="drawer-user-info">
+                <strong id="drawerUserName">زائر NEUX</strong>
+                <span id="drawerUserSub">سجل دخولك لحفظ حسابك</span>
+            </div>
+            <button class="secondary-btn" id="drawerAccountBtn" style="padding:7px 10px;font-size:12px;">الحساب</button>
+        </div>
+
+        <nav class="drawer-nav">
+            <button class="drawer-nav-item active" data-view="store"><span>🎮</span><span>المتجر الرئيسي</span></button>
+            <button class="drawer-nav-item" data-view="offers"><span>🔥</span><span>العروض الحصرية</span></button>
+            <button class="drawer-nav-item" data-view="payments"><span>💳</span><span>طرق الدفع وشرحها</span></button>
+            <button class="drawer-nav-item" id="drawerOrdersLink"><span>🧾</span><span>سجل الطلبات</span></button>
+            <button class="drawer-nav-item" id="drawerSettingsLink"><span>🎨</span><span>تخصيص ألوان الموقع</span></button>
+            <button class="drawer-nav-item" id="drawerProfileLink"><span>👤</span><span>تسجيل الدخول / البروفايل</span></button>
+            <button class="drawer-nav-item" id="drawerDevLink"><span>🛠️</span><span>لوحة المطورين</span></button>
+        </nav>
+
+        <div class="drawer-footer">
+            <span>NEUX © 2026</span>
+            <span id="drawerAuthStatus">وضع الزائر</span>
+        </div>
+    </aside>
+
+    <main class="container">
+        <section class="hero-overview">
+            <div>
+                <div class="hero-status-pill">
+                    <span class="status-dot"></span>
+                    <span>NEUX — متصل وجاهز للشحن الفوري</span>
+                </div>
+                <h2>لوحة الشحن الفوري — NEUX</h2>
+                <p>اختر لعبتك، استمتع بالعروض الحصرية، وخصص ألوان المتجر بالكامل كما تحب.</p>
+            </div>
+            <div class="hero-orbital" aria-hidden="true">
+                <div class="orbital-ring"></div>
+                <div class="orbital-ring inner"></div>
+                <div class="orbital-core">
+                    <svg class="brand-svg-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L14.2 7.5L19.5 6L16.5 10.8L22 12L16.5 13.8L18.8 18.5L13.6 16.4L12 22L10.4 16.4L5.2 18.5L7.5 13.8L2 12L7.5 10.8L4.5 6L9.8 7.5L12 2Z"/>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <div class="view-switcher">
+            <button class="view-pill active" data-view="store">🎮 المتجر</button>
+            <button class="view-pill" data-view="offers">🔥 العروض</button>
+            <button class="view-pill" data-view="payments">💳 طرق الدفع وشرحها</button>
+        </div>
+
+        <!-- قسم المتجر -->
+        <section class="view-section active" id="viewStore">
+            <div class="toolbar">
+                <div class="search-box">
+                    <span class="search-ico">🔍</span>
+                    <input type="text" id="searchInput" placeholder="ابحث عن لعبة أو باقة (مثال: PUBG, Robux, 60 UC)...">
+                    <button class="clear-btn" id="clearSearchBtn" title="مسح البحث">✕</button>
+                </div>
+                <div class="game-tabs" id="gameTabs"></div>
+            </div>
+            <div class="games-grid" id="gamesGrid"></div>
+        </section>
+
+        <!-- قسم العروض -->
+        <section class="view-section" id="viewOffers">
+            <div class="section-head-bar">
+                <h3>🔥 العروض الحصرية اليوم</h3>
+                <span class="countdown-pill" id="offerCountdown">ينتهي العرض خلال: 05:59:59</span>
+            </div>
+            <div class="offers-grid" id="offersGrid"></div>
+        </section>
+
+        <!-- قسم طرق الدفع وشرحها -->
+        <section class="view-section" id="viewPayments">
+            <div class="section-head-bar">
+                <h3>💳 طرق الدفع المتاحة وشرح الخطوات</h3>
+                <span class="countdown-pill">دفع آمن وتأكيد سريع</span>
+            </div>
+            <div class="payments-grid" id="paymentsGrid"></div>
+        </section>
+
+        <footer class="site-footer">
+            جميع الحقوق محفوظة لـ <strong>NEUX</strong> © 2026 — متجر الشحن الفوري للألعاب
+        </footer>
+    </main>
+
+    <!-- شريط التنقل السفلي -->
+    <nav class="bottom-nav">
+        <button class="bottom-nav-btn active" data-view="store"><span>🏠</span><span>المتجر</span></button>
+        <button class="bottom-nav-btn" data-view="offers"><span>🔥</span><span>العروض</span></button>
+        <button class="bottom-nav-btn" data-view="payments"><span>💳</span><span>طرق الدفع</span></button>
+        <button class="bottom-nav-btn" id="bottomMoreBtn"><span>☰</span><span>المزيد</span></button>
+    </nav>
+
+    <!-- نافذة الدفع والرقم المرجعي الفوري -->
+    <div class="modal-backdrop" id="checkoutModal" aria-hidden="true">
+        <div class="modal-card checkout-card">
+            <div class="modal-header">
+                <h2 id="checkoutTitle">إتمام الشحن</h2>
+                <button class="close-modal-btn" id="closeCheckoutBtn">✕</button>
+            </div>
+
+            <div class="modal-body" id="checkoutStepForm">
+                <div class="selected-pkg-summary">
+                    <img id="checkoutGameImg" src="" alt="" onerror="this.style.display='none'">
+                    <div>
+                        <div class="summary-game" id="checkoutGameName"></div>
+                        <div class="summary-pkg" id="checkoutPkgAmount"></div>
+                    </div>
+                    <div class="summary-price" id="checkoutPkgPrice"></div>
+                </div>
+
+                <div class="form-group">
+                    <label id="playerInputLabel" for="playerIdInput">معرف اللاعب</label>
+                    <input type="text" id="playerIdInput" placeholder="">
+                    <small class="hint-text">تأكد من كتابة البيانات بدقة قبل توليد الرقم المرجعي.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="paymentMethodSelect">وسيلة الدفع</label>
+                    <select id="paymentMethodSelect">
+                        <option value="فودافون كاش / المحافظ الإلكترونية">فودافون كاش / المحافظ الإلكترونية</option>
+                        <option value="إنستا باي (InstaPay)">إنستا باي (InstaPay)</option>
+                        <option value="البطاقة البنكية (Visa / Meeza)">البطاقة البنكية (Visa / Meeza)</option>
+                        <option value="فوري / أمان">فوري / أمان</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="customerContactInput">رقم واتساب أو بريد للتأكيد (اختياري)</label>
+                    <input type="text" id="customerContactInput" placeholder="مثال: 010xxxxxxxx">
+                </div>
+
+                <button class="primary-btn full-width" id="generateRefBtn">
+                    توليد الرقم المرجعي الفوري
+                </button>
+            </div>
+
+            <div class="modal-body hidden" id="checkoutStepRef">
+                <div class="ref-banner">
+                    <span class="status-dot"></span>
+                    <span>تم إنشاء طلب الشحن — بانتظار الدفع بالرقم المرجعي</span>
+                </div>
+
+                <div class="ref-box">
+                    <span class="ref-label">الرقم المرجعي الفوري</span>
+                    <div class="ref-code-row">
+                        <strong class="ref-code" id="generatedRefCode">REF-000000</strong>
+                        <button class="copy-btn" id="copyRefBtn">نسخ</button>
+                    </div>
+                    <span class="copy-feedback" id="copyFeedback"></span>
+                </div>
+
+                <div class="receipt-details">
+                    <div class="receipt-row"><span>اللعبة:</span><strong id="recGameName"></strong></div>
+                    <div class="receipt-row"><span>الباقة:</span><strong id="recPkgAmount"></strong></div>
+                    <div class="receipt-row"><span>المطلوب دفعه:</span><strong class="price-highlight" id="recPrice"></strong></div>
+                    <div class="receipt-row"><span>بيانات الحساب:</span><strong id="recPlayerId"></strong></div>
+                    <div class="receipt-row"><span>وسيلة الدفع:</span><strong id="recMethod"></strong></div>
+                    <div class="receipt-row"><span>الحالة:</span><strong class="status-pending" id="recStatus">بانتظار الدفع</strong></div>
+                </div>
+
+                <p class="api-note">
+                    ملاحظة: راجع قسم «طرق الدفع وشرحها» لمعرفة خطوات التحويل لكل وسيلة بالتفصيل.
+                </p>
+
+                <div class="modal-actions-row">
+                    <button class="secondary-btn" id="backToFormBtn">تعديل البيانات</button>
+                    <button class="primary-btn" id="confirmPaidDemoBtn">تأكيد إتمام الدفع</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة الحساب الشخصي وتسجيل الدخول -->
+    <div class="modal-backdrop" id="accountModal" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>👤 الحساب الشخصي — NEUX</h2>
+                <button class="close-modal-btn" id="closeAccountBtn">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="drawer-profile-card" style="margin:0 0 16px;">
+                    <div class="drawer-avatar">
+                        <span id="modalAvatarInitial">N</span>
+                        <img id="modalAvatarImg" src="" alt="صورة البروفايل" class="hidden">
+                    </div>
+                    <div class="drawer-user-info">
+                        <strong id="modalUserPreviewName">زائر NEUX</strong>
+                        <span>اختر صورة بروفايل واضحة لحسابك</span>
+                    </div>
+                    <label class="secondary-btn" style="padding:7px 11px;font-size:12px;cursor:pointer;">
+                        رفع صورة
+                        <input type="file" id="profilePhotoInput" accept="image/*" hidden>
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label for="accountNameInput">الاسم أو اللقب</label>
+                    <input type="text" id="accountNameInput" placeholder="اكتب اسمك...">
+                </div>
+                <div class="form-group">
+                    <label for="accountContactInput">البريد الإلكتروني أو رقم الهاتف</label>
+                    <input type="text" id="accountContactInput" placeholder="example@neux.store أو 010...">
+                </div>
+                <div class="modal-actions-row">
+                    <button class="primary-btn" id="saveAccountBtn">حفظ وتسجيل الدخول</button>
+                    <button class="danger-btn" id="logoutAccountBtn">تسجيل خروج</button>
+                </div>
+                <small class="hint-text" id="accountFeedback"></small>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة سجل الطلبات -->
+    <div class="modal-backdrop" id="ordersModal" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>🧾 سجل طلبات الشحن</h2>
+                <button class="close-modal-btn" id="closeOrdersBtn">✕</button>
+            </div>
+            <div class="modal-body">
+                <div id="ordersList" class="orders-list"></div>
+                <div class="modal-actions-row top-gap">
+                    <button class="danger-btn" id="clearOrdersBtn">مسح سجل الطلبات</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- لوحة الإعدادات وتخصيص الألوان الشاملة -->
+    <div class="modal-backdrop" id="settingsModal" aria-hidden="true">
+        <div class="modal-card settings-card">
+            <div class="modal-header">
+                <h2>🎨 الإعدادات وتخصيص ألوان الموقع</h2>
+                <button class="close-modal-btn" id="closeSettingsBtn">✕</button>
+            </div>
+
+            <div class="modal-body settings-body">
+                <div class="settings-section">
+                    <h3>المظهر والألوان الكاملة</h3>
+                    <div class="setting-row">
+                        <div>
+                            <strong>الوضع الليلي (Dark Mode)</strong>
+                            <p>تبديل بين الوضع الداكن والفاتح</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="darkModeToggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-row column-mobile">
+                        <div>
+                            <strong>ألوان سريعة جاهزة</strong>
+                            <p>تغيير لون السمة بضغطة واحدة</p>
+                        </div>
+                        <div class="color-swatches" id="colorSwatches"></div>
+                    </div>
+
+                    <div>
+                        <strong style="font-size:13px;">تخصيص ألوان الموقع بالكامل يدوياً:</strong>
+                        <div class="custom-colors-grid">
+                            <label class="color-picker-item">
+                                <span>اللون الرئيسي (Accent)</span>
+                                <input type="color" id="customAccentInput" value="#22c55e">
+                            </label>
+                            <label class="color-picker-item">
+                                <span>لون الخلفية (Background)</span>
+                                <input type="color" id="customBgInput" value="#050a07">
+                            </label>
+                            <label class="color-picker-item">
+                                <span>لون البطاقات (Surface)</span>
+                                <input type="color" id="customSurfaceInput" value="#0b140f">
+                            </label>
+                            <label class="color-picker-item">
+                                <span>لون النصوص (Text)</span>
+                                <input type="color" id="customTextInput" value="#eef6f0">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>العرض والواجهة</h3>
+                    <div class="setting-row">
+                        <div>
+                            <strong>إظهار صور الألعاب على البطاقات</strong>
+                            <p>عرض صورة اللعبة أعلى كل بطاقة</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="showImagesToggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-row">
+                        <div>
+                            <strong>إظهار شارة التمييز (Badge)</strong>
+                            <p>عرض وسم مثل "الأكثر طلباً" أو "شحن فوري"</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="showBadgesToggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-row">
+                        <div>
+                            <strong>كثافة البطاقات</strong>
+                            <p>اختيار حجم البطاقات في الشبكة</p>
+                        </div>
+                        <select id="cardDensitySelect" class="compact-select">
+                            <option value="comfortable">مريح</option>
+                            <option value="compact">مدمج</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>العملة والتنبيهات</h3>
+                    <div class="setting-row">
+                        <div>
+                            <strong>رمز العملة</strong>
+                            <p>تحديد عملة عرض الأسعار في المتجر</p>
+                        </div>
+                        <select id="currencySelect" class="compact-select">
+                            <option value="ج.م">ج.م</option>
+                            <option value="ر.س">ر.س</option>
+                            <option value="د.إ">د.إ</option>
+                            <option value="$">$</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-row">
+                        <div>
+                            <strong>نغمة تأكيد عند توليد الرقم المرجعي</strong>
+                            <p>إصدار صوت خفيف عند إنشاء كود الدفع</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="soundAlertToggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-row">
+                        <div>
+                            <strong>حفظ تلقائي لبيانات الحساب الأخير</strong>
+                            <p>تعبئة معرف اللاعب تلقائياً في المرة القادمة</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="rememberPlayerToggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>البيانات والنسخ الاحتياطي</h3>
+                    <div class="backup-actions">
+                        <button class="secondary-btn" id="exportDataBtn">تصدير نسخة (JSON)</button>
+                        <label class="secondary-btn file-label" style="cursor:pointer;">
+                            استيراد نسخة
+                            <input type="file" id="importDataInput" accept=".json,application/json" hidden>
+                        </label>
+                        <button class="danger-btn" id="resetSettingsBtn">ضبط المصنع</button>
+                    </div>
+                    <small class="hint-text" id="settingsFeedback"></small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- لوحة المطورين -->
+    <div class="modal-backdrop" id="devModal" aria-hidden="true">
+        <div class="modal-card settings-card">
+            <div class="modal-header">
+                <h2>🛠️ لوحة المطورين — NEUX</h2>
+                <button class="close-modal-btn" id="closeDevBtn">✕</button>
+            </div>
+
+            <div class="modal-body settings-body">
+                <div class="settings-section" id="devLockBox">
+                    <h3>دخول المطورين</h3>
+                    <div class="form-group">
+                        <label for="devPinInput" id="devPinLabel">رمز المطور</label>
+                        <input type="password" id="devPinInput" placeholder="">
+                        <small class="hint-text" id="devPinHint">أدخل رمز المطور الخاص بك (أو اتركه فارغاً إذا لم يتم تعيين رمز في data.js).</small>
+                    </div>
+                    <button class="primary-btn full-width" id="unlockDevBtn">فتح لوحة التحكم</button>
+                    <small class="hint-text" id="devAuthMsg"></small>
+                </div>
+
+                <div class="settings-section hidden" id="devToolsBox">
+                    <h3>إضافة لعبة جديدة</h3>
+                    <div class="form-group">
+                        <label for="newGameName">اسم اللعبة</label>
+                        <input type="text" id="newGameName" placeholder="مثال: Brawl Stars">
+                    </div>
+                    <div class="form-group">
+                        <label for="newGameCurrency">اسم العملة داخل اللعبة</label>
+                        <input type="text" id="newGameCurrency" placeholder="مثال: Gems">
+                    </div>
+                    <div class="form-group">
+                        <label for="newGameInputLabel">عنوان خانة بيانات اللاعب</label>
+                        <input type="text" id="newGameInputLabel" placeholder="مثال: Player Tag">
+                    </div>
+                    <div class="form-group">
+                        <label for="newGameBadge">شارة البطاقة (اختياري)</label>
+                        <input type="text" id="newGameBadge" placeholder="مثال: جديد">
+                    </div>
+                    <div class="form-group">
+                        <label for="newGameImage">رابط أو مسار صورة اللعبة (اختياري)</label>
+                        <input type="text" id="newGameImage" placeholder="https://...">
+                    </div>
+                    <button class="primary-btn full-width" id="addGameBtn">+ إضافة اللعبة</button>
+
+                    <hr class="dev-divider">
+
+                    <h3>إضافة باقة وسعر للعبة</h3>
+                    <div class="form-group">
+                        <label for="devGameSelect">اختر اللعبة</label>
+                        <select id="devGameSelect"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="newPkgAmount">اسم / كمية الباقة</label>
+                        <input type="text" id="newPkgAmount" placeholder="مثال: 170 Gems">
+                    </div>
+                    <div class="form-group">
+                        <label for="newPkgPrice">السعر</label>
+                        <input type="number" id="newPkgPrice" min="1" step="any" placeholder="مثال: 250">
+                    </div>
+                    <button class="primary-btn full-width" id="addPkgBtn">+ إضافة الباقة</button>
+
+                    <hr class="dev-divider">
+
+                    <h3>تعديل الأسعار الحالية وحذف الباقات</h3>
+                    <div id="devPackagesManager" class="orders-list"></div>
+
+                    <div class="modal-actions-row top-gap">
+                        <button class="danger-btn" id="resetCatalogBtn">استعادة بيانات data.js الأصلية</button>
+                    </div>
+                    <small class="hint-text" id="devFeedback"></small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
